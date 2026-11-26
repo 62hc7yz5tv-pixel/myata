@@ -1,17 +1,23 @@
 {
-  "name": "Мята — дневник здоровья",
-  "short_name": "Мята",
-  "description": "Дневник глюкозы и давления с календарём, графиками и PDF-отчётом для врача",
+  "id": "./index.html",
+  "name": "ГСД — дневник глюкозы и давления",
+  "short_name": "ГСД",
+  "description": "Дневник глюкозы и давления при гестационном сахарном диабете: календарь, графики, напоминания и PDF-отчёт для врача",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F3F8F1",
-  "theme_color": "#F3F8F1",
+  "background_color": "#FFF4F6",
+  "theme_color": "#FFF4F6",
+  "categories": ["health", "medical"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Добавить измерение", "short_name": "Добавить", "url": "./index.html?add=1", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Отчёт для врача", "short_name": "Отчёт", "url": "./index.html?view=report", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

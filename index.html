@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Мята — дневник здоровья</title>
-<meta name="theme-color" content="#F3F8F1">
+<title>ГСД — дневник глюкозы и давления</title>
+<meta name="theme-color" content="#FFF4F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Мята">
+<meta name="apple-mobile-web-app-title" content="ГСД">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{
-  --bg:#F3F8F1; --card:#fff; --ink:#1F3A2B; --ink2:#5E7A6A; --line:#E3EDE2;
-  --mint:#5FAE7B; --mint-d:#2E6B4A; --mint-l:#DDF1E3; --mint-xl:#EEF8F0;
+  --bg:#FFF4F6; --card:#fff; --ink:#4A2533; --ink2:#8E6573; --line:#F5E1E7;
+  --mint:#E384A0; --mint-d:#B04A6B; --mint-l:#FBE1E9; --mint-xl:#FEF0F4;
   --ok:#4E9F6E; --ok-bg:#DDF1E3;
   --warn:#D99A2B; --warn-bg:#FFF1D2;
-  --bad:#D9576B; --bad-bg:#FFDFE3;
-  --f:#4E9F6E; --b:#F09A7B; --l:#6DA7D8; --d:#A58BD6;
-  --shadow:0 6px 24px rgba(46,107,74,.10);
+  --bad:#D6404E; --bad-bg:#FFDCDC;
+  --f:#C2557A; --b:#F0A35E; --l:#6DA7D8; --d:#A58BD6;
+  --shadow:0 6px 24px rgba(176,74,107,.10);
   --r:22px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -32,13 +33,13 @@ button{cursor:pointer;border:0;background:none}
 #app{max-width:520px;margin:0 auto;min-height:100%;position:relative;
   padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 104px)}
 .bgblob{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(420px 260px at 85% -40px,#DDF3E4 0,transparent 70%),radial-gradient(380px 260px at -10% 30%,#FDEFE6 0,transparent 70%)}
+  background:radial-gradient(420px 260px at 85% -40px,#FCDDE6 0,transparent 70%),radial-gradient(380px 260px at -10% 30%,#FDEFE6 0,transparent 70%)}
 #app>*{position:relative;z-index:1}
 h1{font-size:26px;margin:0;letter-spacing:-.3px}
 h2{font-size:18px;margin:0 0 10px}
 .sub{color:var(--ink2);font-size:14px}
 header.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 16px}
-.avatar{width:44px;height:44px;border-radius:16px;background:linear-gradient(160deg,#9ADBB0,#4E9F6E);display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow)}
+.avatar{width:44px;height:44px;border-radius:16px;background:#fff url(logo.png) center/cover no-repeat;overflow:hidden;display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow)}
 .view{display:none;animation:fade .25s ease}
 .view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -46,13 +47,13 @@ header.top{display:flex;align-items:center;justify-content:space-between;margin:
 .row{display:flex;align-items:center;gap:12px}
 .grow{flex:1;min-width:0}
 .between{justify-content:space-between}
-.hero{background:linear-gradient(150deg,#9ADBB0 0%,#5FAE7B 60%,#3E8F61 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(150deg,#F7BDCE 0%,#E384A0 58%,#C9607F 100%);color:#fff;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
 .hero .sub{color:rgba(255,255,255,.88)}
 .ring{width:84px;height:84px;flex:none;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
-.btn{padding:13px 18px;border-radius:16px;font-weight:700;background:var(--mint);color:#fff;box-shadow:0 6px 14px rgba(95,174,123,.35);transition:transform .12s}
+.btn{padding:13px 18px;border-radius:16px;font-weight:700;background:var(--mint);color:#fff;box-shadow:0 6px 14px rgba(227,132,160,.35);transition:transform .12s}
 .btn:active{transform:scale(.96)}
 .btn.ghost{background:var(--mint-l);color:var(--mint-d);box-shadow:none}
 .btn.white{background:#fff;color:var(--mint-d);box-shadow:none}
@@ -67,30 +68,51 @@ header.top{display:flex;align-items:center;justify-content:space-between;margin:
 .slot .em{font-size:20px}
 .slot .nm{font-size:13px;color:var(--ink2);font-weight:600;margin-top:2px}
 .slot .vals{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-content:flex-start}
-.pill{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-weight:800;font-size:14px;background:#F0F3F0;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-weight:800;font-size:14px;background:#F8EEF1;color:var(--ink2)}
 .pill.s0{background:var(--ok-bg);color:var(--ok)}
 .pill.s1{background:var(--warn-bg);color:var(--warn)}
 .pill.s2{background:var(--bad-bg);color:var(--bad)}
-.pill.none{background:#F0F3F0;color:#9AB0A2;font-weight:600}
+.pill.none{background:#F8EEF1;color:#C39AA8;font-weight:600}
 .dots7{display:flex;justify-content:space-between;gap:6px}
 .d7{flex:1;text-align:center;font-size:12px;color:var(--ink2);font-weight:600}
-.d7 i{display:block;width:100%;aspect-ratio:1;max-width:40px;margin:0 auto 4px;border-radius:14px;background:#EEF3EE;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800;color:#fff}
+.d7 i{display:block;width:100%;aspect-ratio:1;max-width:40px;margin:0 auto 4px;border-radius:14px;background:#F8E9EE;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800;color:#fff}
 .d7 i.s0{background:var(--ok)} .d7 i.s1{background:#F2B34C} .d7 i.s2{background:var(--bad)}
 .d7.today i{outline:3px solid var(--mint-l)}
+.bar{height:10px;border-radius:99px;background:var(--mint-l);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F7BDCE,#D8708F)}
+input.in.note{font-size:15px;font-weight:500;margin-top:8px;padding:10px 12px}
+input.in.lbl{font-size:15px;font-weight:600;padding:8px 10px}
+.x{width:32px;height:32px;border-radius:12px;background:var(--bad-bg);color:var(--bad);font-weight:800;flex:none}
+.cnote{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.avatar{position:relative}
+.avdot{position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:var(--bad);border:2px solid #fff}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:4px 2px 8px}
+.bub{max-width:82%;padding:9px 12px;border-radius:16px;font-size:15px;line-height:1.35;white-space:pre-wrap;word-wrap:break-word}
+.bub.me{align-self:flex-end;background:var(--mint);color:#fff;border-bottom-right-radius:6px}
+.bub.them{align-self:flex-start;background:var(--mint-xl);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub small{display:block;font-size:11px;opacity:.75;margin-top:3px}
+.rx{padding:12px 0;border-top:1px solid var(--line)}
+.rx:first-of-type{border-top:0}
+.rx h4{margin:0 0 4px;font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--mint-l);color:var(--mint-d)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.gray{background:#F3EEF0;color:var(--ink2)}
+textarea.in{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:15px;font-weight:500;padding:10px 12px}
+.codebig{font-size:30px;font-weight:800;letter-spacing:4px;text-align:center;padding:14px;border-radius:16px;background:var(--mint-xl);border:2px dashed var(--mint);margin:10px 0}
 /* calendar */
 .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .calhead b{font-size:19px}
 .icb{width:40px;height:40px;border-radius:14px;background:var(--mint-xl);color:var(--mint-d);font-size:20px;font-weight:800;display:grid;place-items:center}
 .wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .wk span{text-align:center;font-size:12px;color:var(--ink2);font-weight:700;padding-bottom:4px}
-.cell{aspect-ratio:1/1.08;border-radius:15px;background:#F6FAF5;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:15px;border:2px solid transparent}
+.cell{aspect-ratio:1/1.08;border-radius:15px;background:#FFF7F9;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:15px;border:2px solid transparent}
 .cell.out{visibility:hidden}
 .cell.s0{background:var(--ok-bg)} .cell.s1{background:var(--warn-bg)} .cell.s2{background:var(--bad-bg)}
 .cell.today{border-color:var(--mint)}
-.cell.sel{box-shadow:0 0 0 3px rgba(95,174,123,.35)}
+.cell.sel{box-shadow:0 0 0 3px rgba(227,132,160,.35)}
 .cell.future{opacity:.45}
 .cd{display:flex;gap:2px;height:6px}
-.cd u{width:5px;height:5px;border-radius:50%;background:#CFDDD2;display:block}
+.cd u{width:5px;height:5px;border-radius:50%;background:#EED3DB;display:block}
 .cd u.s0{background:var(--ok)} .cd u.s1{background:#F2B34C} .cd u.s2{background:var(--bad)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:12px}
 .legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
@@ -102,7 +124,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;margin:
 .kpi .u{font-size:13px;color:var(--ink2);font-weight:600}
 .kpi.s0 .v{color:var(--ok)} .kpi.s1 .v{color:var(--warn)} .kpi.s2 .v{color:var(--bad)}
 .leg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.lg{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#F3F7F3;color:var(--ink2)}
+.lg{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#FCEFF3;color:var(--ink2)}
 .lg:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .lg.off{opacity:.4;text-decoration:line-through}
 svg.chart{width:100%;height:auto;display:block}
@@ -116,27 +138,27 @@ input.in{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--
 input.in:focus{border-color:var(--mint)}
 input.sm{width:84px;text-align:center;padding:9px}
 input.time{width:auto;padding:8px 10px;font-size:16px}
-.sw{position:relative;width:50px;height:30px;border-radius:999px;background:#D5E0D7;flex:none;transition:background .2s}
+.sw{position:relative;width:50px;height:30px;border-radius:999px;background:#EBD5DC;flex:none;transition:background .2s}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:left .2s}
 .sw.on{background:var(--mint)} .sw.on:after{left:23px}
 /* nav */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(496px,calc(100% - 24px));
-  background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:28px;box-shadow:0 10px 34px rgba(46,107,74,.22);
+  background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:28px;box-shadow:0 10px 34px rgba(176,74,107,.22);
   display:flex;align-items:center;justify-content:space-around;padding:8px 6px;z-index:20}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:#8CA395;padding:6px 0;border-radius:18px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:#B58A99;padding:6px 0;border-radius:18px}
 nav button span{font-size:22px;filter:grayscale(1) opacity(.7);transition:.15s}
 nav button.on{color:var(--mint-d)} nav button.on span{filter:none;transform:translateY(-1px) scale(1.1)}
-nav .fab{flex:none;width:58px;height:58px;border-radius:20px;margin:-26px 6px 0;background:linear-gradient(150deg,#7BC896,#4E9F6E);color:#fff;font-size:32px;font-weight:400;box-shadow:0 10px 20px rgba(78,159,110,.45);display:grid;place-items:center;padding:0}
+nav .fab{flex:none;width:58px;height:58px;border-radius:20px;margin:-26px 6px 0;background:linear-gradient(150deg,#F2A6BC,#D8708F);color:#fff;font-size:32px;font-weight:400;box-shadow:0 10px 20px rgba(201,96,127,.45);display:grid;place-items:center;padding:0}
 /* sheet */
-#back{position:fixed;inset:0;background:rgba(20,50,35,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#back{position:fixed;inset:0;background:rgba(60,20,35,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 #back.on{opacity:1;pointer-events:auto}
 #sheet{position:fixed;left:50%;bottom:0;width:min(520px,100%);max-height:92vh;overflow:auto;transform:translate(-50%,105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);
-  background:#FAFDF9;border-radius:28px 28px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);z-index:50;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+  background:#FFF9FA;border-radius:28px 28px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);z-index:50;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 #sheet.on{transform:translate(-50%,0)}
-.grab{width:44px;height:5px;border-radius:9px;background:#CFDDD2;margin:0 auto 12px}
+.grab{width:44px;height:5px;border-radius:9px;background:#EED3DB;margin:0 auto 12px}
 .daynav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .daynav b{font-size:18px;text-align:center}
-.eslot{background:#fff;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 3px 12px rgba(46,107,74,.07);border:2px solid transparent}
+.eslot{background:#fff;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 3px 12px rgba(176,74,107,.07);border:2px solid transparent}
 .eslot.focus{border-color:var(--mint)}
 .eslot h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
 .eg{display:grid;grid-template-columns:1.1fr 1.4fr;gap:10px}
@@ -153,15 +175,15 @@ input.in.s0{border-color:#9ED5B3;background:#F2FBF5} input.in.s1{border-color:#F
 /* report */
 .paper{background:#fff;color:#111;border-radius:14px;padding:18px;box-shadow:var(--shadow);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .paper h1{font-size:20px;margin:0 0 2px}
-.paper .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#444;margin:6px 0 12px;border-bottom:2px solid #5FAE7B;padding-bottom:8px}
-.paper h4{margin:14px 0 6px;font-size:13.5px;color:#2E6B4A;text-transform:uppercase;letter-spacing:.4px}
+.paper .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#444;margin:6px 0 12px;border-bottom:2px solid #E384A0;padding-bottom:8px}
+.paper h4{margin:14px 0 6px;font-size:13.5px;color:#B04A6B;text-transform:uppercase;letter-spacing:.4px}
 .paper table{width:100%;border-collapse:collapse;font-size:11.5px}
-.paper th,.paper td{border:1px solid #cfd8d1;padding:4px 3px;text-align:center}
-.paper th{background:#EAF5EC;font-weight:700}
+.paper th,.paper td{border:1px solid #E8D3DA;padding:4px 3px;text-align:center}
+.paper th{background:#FCE8EE;font-weight:700}
 .paper td.dt{font-weight:700;white-space:nowrap}
 .paper td.s0{background:#E3F4E8} .paper td.s1{background:#FFF1D2} .paper td.s2{background:#FFDFE3}
 .paper .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.paper .sum div{border:1px solid #cfd8d1;border-radius:8px;padding:6px;text-align:center;font-size:11px;color:#555}
+.paper .sum div{border:1px solid #E8D3DA;border-radius:8px;padding:6px;text-align:center;font-size:11px;color:#555}
 .paper .sum b{display:block;font-size:16px;color:#111}
 .paper .foot{margin-top:12px;font-size:11px;color:#555;display:flex;justify-content:space-between;gap:14px}
 .paper .foot span{flex:1;border-top:1px solid #888;padding-top:4px;margin-top:24px}
@@ -188,7 +210,7 @@ input.in.s0{border-color:#9ED5B3;background:#F2FBF5} input.in.s1{border-color:#F
       <h1 id="hello">Привет!</h1>
       <div class="sub" id="today"></div>
     </div>
-    <button class="avatar" data-act="nav" data-v="set" aria-label="Профиль">🌿</button>
+    <button class="avatar" data-act="nav" data-v="doc" aria-label="Мой врач"><i id="avdot" class="avdot" hidden></i></button>
   </header>
 
   <section class="view on" id="v-home"></section>
@@ -196,6 +218,7 @@ input.in.s0{border-color:#9ED5B3;background:#F2FBF5} input.in.s1{border-color:#F
   <section class="view" id="v-stats"></section>
   <section class="view" id="v-report"></section>
   <section class="view" id="v-set"></section>
+  <section class="view" id="v-doc"></section>
 </div>
 
 <nav>
@@ -210,6 +233,7 @@ input.in.s0{border-color:#9ED5B3;background:#F2FBF5} input.in.s1{border-color:#F
 <div id="sheet" role="dialog" aria-modal="true"></div>
 <div id="toast"></div>
 
+<script src="config.js"></script>
 <script>
 'use strict';
 /* ============ helpers ============ */
@@ -232,16 +256,16 @@ const rng = (a, b) => { const out = []; let k = a; let guard = 0; while (k <= b 
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 
 const SLOTS = [
-  { k: 'f', name: 'Натощак', short: 'Натощак', em: '🌅', col: '#4E9F6E' },
-  { k: 'b', name: 'Через час после завтрака', short: 'Завтрак', em: '🥣', col: '#F09A7B' },
+  { k: 'f', name: 'Натощак', short: 'Натощак', em: '🌅', col: '#C2557A' },
+  { k: 'b', name: 'Через час после завтрака', short: 'Завтрак', em: '🥣', col: '#F0A35E' },
   { k: 'l', name: 'Через час после обеда', short: 'Обед', em: '🍲', col: '#6DA7D8' },
   { k: 'd', name: 'Через час после ужина', short: 'Ужин', em: '🌙', col: '#A58BD6' }
 ];
 
 /* ============ state ============ */
-const KEY = 'mint_v1';
+const KEY = 'mint_v1'; // ключ хранилища не меняем — чтобы сохранились старые записи
 const DEF = {
-  name: '', fMin: 3.9, fMax: 5.1, pMax: 6.7, sysMax: 130, sysMin: 90, diaMax: 85, diaMin: 55,
+  name: '', birth: '', phone: '', clinic: '', lmp: '', gdmDate: '', delivered: '', pdr: '', w0: null, fMin: 3.9, fMax: 5.1, pMax: 6.7, sysMax: 130, sysMin: 90, diaMax: 85, diaMin: 55,
   rems: [
     { id: 'f', label: 'Натощак', time: '07:30', on: true },
     { id: 'b', label: 'Через час после завтрака', time: '09:30', on: true },
@@ -249,22 +273,74 @@ const DEF = {
     { id: 'd', label: 'Через час после ужина', time: '20:30', on: true }
   ]
 };
-let S = { entries: {}, settings: JSON.parse(JSON.stringify(DEF)), fired: {}, seen: false };
-function load() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY));
-    if (raw) {
-      S.entries = raw.entries || {};
-      S.settings = Object.assign(JSON.parse(JSON.stringify(DEF)), raw.settings || {});
-      S.fired = raw.fired || {};
-      S.seen = !!raw.seen;
-    }
-  } catch (e) { /* ignore */ }
+let S = { entries: {}, weights: {}, cloud: null, remote: null, settings: JSON.parse(JSON.stringify(DEF)), fired: {}, seen: false, lastBackup: 0 };
+function apply(raw) {
+  S.entries = raw.entries || {};
+  S.weights = raw.weights || {};
+  S.cloud = raw.cloud || null;
+  S.remote = raw.remote || null;
+  S.settings = Object.assign(JSON.parse(JSON.stringify(DEF)), raw.settings || {});
+  S.fired = raw.fired || {};
+  S.seen = !!raw.seen;
+  S.lastBackup = raw.lastBackup || 0;
 }
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Не удалось сохранить: память заполнена'); }
+function load() {
+  try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw) apply(raw); } catch (e) { /* ignore */ }
+}
+/* Дублируем данные в IndexedDB: если браузер очистит localStorage, записи восстановятся */
+const idb = {
+  open() {
+    return new Promise((res, rej) => {
+      if (!('indexedDB' in window)) return rej();
+      const r = indexedDB.open('gsd', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async set(k, v) { try { const db = await this.open(); db.transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch (e) { /* ignore */ } },
+  async get(k) {
+    try { const db = await this.open(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); }
+    catch (e) { return null; }
+  }
+};
+function save() { saveLocal(); scheduleSync(); }
+function saveLocal() {
+  const json = JSON.stringify(S);
+  try { localStorage.setItem(KEY, json); } catch (e) { toast('Не удалось сохранить: память заполнена'); }
+  idb.set('state', json);
+  updateBadge();
+}
+async function restoreFromIdb() {
+  if (Object.keys(S.entries).length) return;
+  const json = await idb.get('state'); if (!json) return;
+  try { const raw = JSON.parse(json); if (raw && raw.entries && Object.keys(raw.entries).length) { apply(raw); localStorage.setItem(KEY, json); toast('Данные восстановлены 💗'); render(); } } catch (e) { /* ignore */ }
 }
 load();
+
+/* ============ pregnancy ============ */
+function preg(onDate) {
+  const p = S.settings.pdr; if (!p) return null;
+  if (S.settings.delivered && (onDate || todayKey()) >= S.settings.delivered) return null;
+  const left = Math.round((parse(p) - parse(onDate || todayKey())) / 864e5), g = 280 - left;
+  if (g < 0 || g > 300) return null;
+  return { w: Math.floor(g / 7), d: g % 7, left, pct: Math.min(1, g / 280) };
+}
+/* ============ weight ============ */
+function weightRow(first) {
+  const lw = lastWeight(), w0 = S.settings.w0;
+  const gain = lw && w0 ? lw.v - w0 : null;
+  return `<div class="row between" style="${first ? '' : 'margin-top:12px;padding-top:12px;border-top:1px solid var(--line)'}"><div><b>⚖️ ${lw ? kg(lw.v) + ' кг' : 'Вес не указан'}</b><div class="sub">${lw ? (gain != null ? `прибавка ${gain >= 0 ? '+' : ''}${kg(gain)} кг` : 'укажите вес до беременности в «Ещё»') + ' · ' + fmtShort(lw.k) : 'взвешивайтесь раз в неделю'}</div></div><button class="btn sm ghost" data-act="addW">${lw && lw.k === todayKey() ? 'Изменить' : '+ Вес'}</button></div>`;
+}
+function lastWeight(upTo) { const ks = Object.keys(S.weights).filter(k => !upTo || k <= upTo).sort(); return ks.length ? { k: ks[ks.length - 1], v: S.weights[ks[ks.length - 1]] } : null; }
+const kg = v => String(Math.round(v * 10) / 10).replace('.', ',');
+function readWeight() {
+  const el = $('#w-day'); if (!el) return true;
+  const raw = el.value.trim().replace(',', '.');
+  if (!raw) { delete S.weights[edit.date]; return true; }
+  const v = parseFloat(raw); if (!(v >= 30 && v <= 250)) { toast('Проверьте вес: от 30 до 250 кг'); return false; }
+  S.weights[edit.date] = Math.round(v * 10) / 10; return true;
+}
+const pregTxt = p => `${p.w} нед.${p.d ? ' ' + p.d + ' дн.' : ''}`;
 
 /* ============ statuses ============ */
 function gSt(slot, v) {
@@ -322,8 +398,10 @@ function render() {
   const hi = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
   const n = (S.settings.name || '').trim().split(/\s+/)[1] || (S.settings.name || '').trim().split(/\s+/)[0];
   $('#hello').textContent = n ? `${hi}, ${n}!` : `${hi}!`;
-  $('#today').textContent = `${wd(todayKey())}, ${fmtLong(todayKey())}`;
-  ({ home: rHome, cal: rCal, stats: rStats, report: rReport, set: rSet })[view]();
+  const pg = preg();
+  $('#today').textContent = `${wd(todayKey())}, ${fmtLong(todayKey())}` + (pg ? ` · ${pregTxt(pg)}` : '');
+  updateBadge();
+  ({ home: rHome, cal: rCal, stats: rStats, report: rReport, set: rSet, doc: rDoc })[view]();
 }
 
 /* ============ HOME ============ */
@@ -339,10 +417,10 @@ function rHome() {
   const total = Object.keys(S.entries).length;
   let h = '';
   if (!total) {
-    h += `<div class="card"><div class="empty"><div class="big">🌱</div><h2>Добро пожаловать в «Мяту»</h2>
+    h += `<div class="card"><div class="empty"><div class="big"><img src="logo.png" alt="" style="width:96px;height:96px;border-radius:26px;box-shadow:var(--shadow)"></div><h2>Добро пожаловать в «ГСД»</h2>
       <div style="margin-bottom:14px">Записывайте глюкозу и давление — приложение само раскрасит показатели, построит графики и соберёт отчёт для врача.</div>
       <button class="btn block" data-act="add">Добавить первое измерение</button>
-      <button class="btn ghost block" style="margin-top:8px" data-act="demo">Посмотреть на примере</button></div></div>`;
+      ${S.cloud ? '' : '<button class="btn ghost block" style="margin-top:8px" data-act="demo">Посмотреть на примере</button>'}</div></div>`;
   }
   h += `<div class="card hero"><div class="row">${ring(done / 4)}<div class="grow">
       <div style="font-size:19px;font-weight:800">${done === 4 ? 'Все замеры сделаны! 🎉' : done ? 'Отличное начало!' : 'Сегодня ещё нет замеров'}</div>
@@ -355,6 +433,30 @@ function rHome() {
       <div class="vals">${e && e.g != null ? pill(r1(e.g) + ' <small>ммоль</small>', gSt(s.k, e.g)) : pill('глюкоза', null)}
       ${bp ? pill(bp, bpSt(e.s, e.di)) : pill('давление', null)}</div></button>`;
   }).join('') + `</div>`;
+  if (S.cloud) {
+    const c = docCounts(), bits = [];
+    if (c.unread) bits.push(`💬 ${c.unread} нов. сообщ.`);
+    if (c.rx) bits.push(`📋 ${c.rx} нов. назнач.`);
+    if (c.next) bits.push(`📅 приём ${fmtDT(c.next.at)}`);
+    h += `<button class="card row" style="width:100%;text-align:left;${c.unread || c.rx ? 'border:2px solid var(--mint)' : ''}" data-act="nav" data-v="doc"><span style="font-size:26px">👩‍⚕️</span><div class="grow"><b>${esc((S.cloud.doctor || {}).full_name || 'Мой врач')}</b><div class="sub">${bits.length ? bits.join(' · ') : S.cloud.err === 'unlinked' ? '⚠️ Связь прервана — нужен новый код' : 'Данные передаются врачу ✓'}</div></div><span class="sub">›</span></button>`;
+  } else if (cloudOn() && total) {
+    h += `<button class="card row" style="width:100%;text-align:left" data-act="nav" data-v="doc"><span style="font-size:26px">👩‍⚕️</span><div class="grow"><b>Подключитесь к врачу</b><div class="sub">Врач будет видеть записи сразу</div></div><span class="sub">›</span></button>`;
+  }
+  if (S.settings.delivered) {
+    const dd = Math.round((parse(todayKey()) - parse(S.settings.delivered)) / 864e5);
+    if (dd >= 0) h += `<div class="card"><h2 style="margin:0 0 6px">👶 Послеродовой период · ${dd} дн.</h2><div class="sub">Роды ${fmtFull(S.settings.delivered)}. Продолжайте записи, если так рекомендовал врач. Обследования после родов (в т.ч. проверку глюкозы) назначает врач — следите за разделом «Мой врач».</div></div>`;
+  }
+  const pg = preg();
+  if (pg) {
+    h += `<div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0">🤰 ${pg.w} неделя${pg.d ? ', ' + pg.d + ' дн.' : ''}</h2><span class="sub">${pg.left > 0 ? 'до ПДР ' + pg.left + ' дн.' : pg.left === 0 ? 'ПДР сегодня 💗' : 'ПДР прошла'}</span></div>
+      <div class="bar"><i style="width:${Math.round(pg.pct * 100)}%"></i></div>${weightRow()}</div>`;
+  } else if (!S.settings.delivered && (total || lastWeight())) {
+    h += `<div class="card">${weightRow(true)}</div>`;
+    h += `<button class="card row" style="width:100%;text-align:left" data-act="nav" data-v="set"><span style="font-size:24px">🤰</span><div class="grow"><b>Укажите ПДР</b><div class="sub">Буду показывать неделю беременности</div></div><span class="sub">›</span></button>`;
+  }
+  if (total >= 7 && Date.now() - (S.lastBackup || 0) > 14 * 864e5) {
+    h += `<div class="card row" style="background:var(--mint-xl)"><span style="font-size:24px">💾</span><div class="grow"><b>Сохраните копию данных</b><div class="sub">${S.lastBackup ? 'Последняя копия — ' + new Date(S.lastBackup).toLocaleDateString('ru-RU') : 'Копию ещё не делали'}</div></div><button class="btn sm" data-act="export">Сохранить</button></div>`;
+  }
   const ds = rng(addDays(t, -6), t);
   h += `<div class="card"><div class="row between" style="margin-bottom:10px"><h2 style="margin:0">Последние 7 дней</h2><button class="btn ghost sm" data-act="nav" data-v="cal">Календарь</button></div>
     <div class="dots7">${ds.map(k => { const st = dayStatus(k); const dd = parse(k); return `<button class="d7 ${k === t ? 'today' : ''}" data-act="editDay" data-date="${k}"><i class="${st == null ? '' : 's' + st}">${st == null ? '' : '✓'}</i>${dd.toLocaleDateString('ru-RU', { weekday: 'short' })}</button>`; }).join('')}</div></div>`;
@@ -377,13 +479,13 @@ function rCal() {
     cells += `<button class="cell ${st == null ? '' : 's' + st} ${k === t ? 'today' : ''} ${k === cal.sel ? 'sel' : ''} ${k > t ? 'future' : ''}" data-act="calPick" data-date="${k}">${d}<div class="cd">${dots}</div></button>`;
   }
   const sel = cal.sel, sd = S.entries[sel] || {};
-  const has = SLOTS.some(s => filled(sel, s.k));
+  const has = SLOTS.some(s => sd[s.k]);
   let h = `<div class="card"><div class="calhead"><button class="icb" data-act="calPrev">‹</button><b>${title}</b><button class="icb" data-act="calNext">›</button></div>
     <div class="wk">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(x => `<span>${x}</span>`).join('')}</div><div class="grid">${cells}</div>
     <div class="legend"><span style="--c:var(--ok)">В норме</span><span style="--c:#F2B34C">Чуть выше/ниже</span><span style="--c:var(--bad)">Вне нормы</span></div>
     <button class="btn ghost sm" style="margin-top:12px" data-act="calToday">Сегодня</button></div>`;
   h += `<div class="card"><div class="row between" style="margin-bottom:8px"><h2 style="margin:0">${cap(wd(sel))}, ${fmtLong(sel)}</h2><button class="btn sm" data-act="editDay" data-date="${sel}">${has ? 'Изменить' : 'Добавить'}</button></div>`;
-  h += has ? SLOTS.map(s => { const e = sd[s.k]; if (!e) return ''; return `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><div>${s.em} <b>${s.short}</b></div><div class="row" style="gap:6px">${e.g != null ? pill(r1(e.g), gSt(s.k, e.g)) : ''}${bpTxt(e) ? pill(bpTxt(e), bpSt(e.s, e.di)) : ''}</div></div>`; }).join('')
+  h += has ? SLOTS.map(s => { const e = sd[s.k]; if (!e) return ''; return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="row between"><div>${s.em} <b>${s.short}</b></div><div class="row" style="gap:6px">${e.g != null ? pill(r1(e.g), gSt(s.k, e.g)) : ''}${bpTxt(e) ? pill(bpTxt(e), bpSt(e.s, e.di)) : ''}</div></div>${e.n ? `<div class="cnote">📝 ${esc(e.n)}</div>` : ''}</div>`; }).join('')
     : `<div class="sub">В этот день записей нет.</div>`;
   h += `</div>`;
   $('#v-cal').innerHTML = h;
@@ -406,11 +508,11 @@ function lineChart(o) {
   if (o.band) s += `<rect x="${pl}" y="${y(o.band[1])}" width="${W - pl - pr}" height="${Math.max(0, y(o.band[0]) - y(o.band[1]))}" rx="6" fill="#DDF1E3" opacity=".7"/>`;
   ticks.forEach(v => {
     const yy = y(v);
-    s += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="#E6EFE6" stroke-width="1"/><text x="${pl - 5}" y="${yy + 3.5}" text-anchor="end" font-size="10" fill="#7F9788">${step >= 1 ? Math.round(v) : v.toFixed(1).replace('.', ',')}</text>`;
+    s += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="#F6E6EB" stroke-width="1"/><text x="${pl - 5}" y="${yy + 3.5}" text-anchor="end" font-size="10" fill="#A27F8B">${step >= 1 ? Math.round(v) : v.toFixed(1).replace('.', ',')}</text>`;
   });
   (o.lines || []).forEach(l => { s += `<line x1="${pl}" x2="${W - pr}" y1="${y(l.y)}" y2="${y(l.y)}" stroke="${l.c}" stroke-width="1.2" stroke-dasharray="4 4"/>`; });
   const lab = Math.min(5, n);
-  for (let i = 0; i < lab; i++) { const idx = lab === 1 ? 0 : Math.round(i * (n - 1) / (lab - 1)); s += `<text x="${x(idx)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#7F9788">${fmtShort(o.keys[idx])}</text>`; }
+  for (let i = 0; i < lab; i++) { const idx = lab === 1 ? 0 : Math.round(i * (n - 1) / (lab - 1)); s += `<text x="${x(idx)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#A27F8B">${fmtShort(o.keys[idx])}</text>`; }
   o.series.forEach(se => {
     if (hidden[se.id]) return;
     const pts = se.vals.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
@@ -424,7 +526,7 @@ function glucoseChart(keys, o = {}) {
   const t = S.settings;
   return lineChart({
     keys, w: o.w, h: o.h, band: [t.fMin, t.pMax],
-    lines: [{ y: t.fMax, c: '#4E9F6E' }, { y: t.pMax, c: '#D9576B' }],
+    lines: [{ y: t.fMax, c: '#C2557A' }, { y: t.pMax, c: '#D6404E' }],
     series: SLOTS.map(s => ({ id: s.k, col: s.col, vals: keys.map(k => { const e = (S.entries[k] || {})[s.k]; return e && e.g != null ? e.g : null; }) }))
   });
 }
@@ -437,7 +539,7 @@ function bpChart(keys, o = {}) {
   const t = S.settings, v = keys.map(dayBP);
   return lineChart({
     keys, w: o.w, h: o.h, step: 10, band: [t.diaMin, t.sysMax],
-    lines: [{ y: t.sysMax, c: '#D9576B' }, { y: t.diaMax, c: '#6DA7D8' }],
+    lines: [{ y: t.sysMax, c: '#D6404E' }, { y: t.diaMax, c: '#6DA7D8' }],
     series: [{ id: 'sys', col: '#D9778B', vals: v.map(x => x[0]) }, { id: 'dia', col: '#6DA7D8', vals: v.map(x => x[1]) }]
   });
 }
@@ -472,11 +574,12 @@ function rStats() {
     ${kpi('После еды, среднее', pa == null ? '—' : r1(pa), 'ммоль/л', pa == null ? null : gSt('b', pa))}
     ${kpi('В целевом диапазоне', st.pct == null ? '—' : st.pct, '%', st.pct == null ? null : st.pct >= 80 ? 0 : st.pct >= 60 ? 1 : 2)}
     ${kpi('Давление, среднее', st.sys == null ? '—' : Math.round(st.sys) + '/' + Math.round(st.dia), '', st.sys == null ? null : bpSt(Math.round(st.sys), Math.round(st.dia)))}</div>`;
-  const msg = st.pct == null ? '' : st.pct >= 90 ? 'Отличные результаты, так держать! 🌿' : st.pct >= 70 ? 'Хорошо! Небольшие отклонения — обсудите с врачом, если повторяются.' : 'Много значений вне цели — покажите отчёт врачу.';
+  const msg = st.pct == null ? '' : st.pct >= 90 ? 'Отличные результаты, так держать! 🌸' : st.pct >= 70 ? 'Хорошо! Небольшие отклонения — обсудите с врачом, если повторяются.' : 'Много значений вне цели — покажите отчёт врачу.';
   if (msg) h += `<div class="note" style="margin-bottom:14px">${msg}</div>`;
   h += `<div class="card"><h2>Глюкоза, ммоль/л</h2><div class="leg">${SLOTS.map(s => `<button class="lg ${hidden[s.k] ? 'off' : ''}" style="--c:${s.col}" data-act="toggleSeries" data-id="${s.k}">${s.short}</button>`).join('')}</div>${glucoseChart(keys)}
     <div class="sub" style="margin-top:6px">Зелёная зона — целевой диапазон. Пунктир: ${r1(S.settings.fMax)} натощак, ${r1(S.settings.pMax)} после еды.</div></div>`;
   h += `<div class="card"><h2>Давление, мм рт. ст.</h2><div class="leg"><button class="lg ${hidden.sys ? 'off' : ''}" style="--c:#D9778B" data-act="toggleSeries" data-id="sys">Верхнее</button><button class="lg ${hidden.dia ? 'off' : ''}" style="--c:#6DA7D8" data-act="toggleSeries" data-id="dia">Нижнее</button></div>${bpChart(keys)}</div>`;
+  if (keys.some(k => S.weights[k] != null)) h += `<div class="card"><h2>Вес, кг</h2>${lineChart({ keys, series: [{ col: '#C2557A', vals: keys.map(k => S.weights[k] ?? null) }] })}</div>`;
   if (st.worst) h += `<div class="card"><h2>Самое высокое значение</h2><div class="row"><div class="pill s${gSt(st.worst.s.k, st.worst.g)}" style="font-size:20px">${r1(st.worst.g)}</div><div class="sub">${fmtLong(st.worst.k)} · ${st.worst.s.short.toLowerCase()}</div></div></div>`;
   h += `<button class="btn block" data-act="nav" data-v="report">📄 Сформировать PDF-отчёт</button>`;
   $('#v-stats').innerHTML = h;
@@ -492,10 +595,12 @@ function openEditor(date, focus) {
     const e = day[s.k] || {};
     return `<div class="eslot ${focus === s.k ? 'focus' : ''}" id="es-${s.k}"><h3><span>${s.em}</span>${s.name}</h3>
       <div class="eg"><div><label>Глюкоза, ммоль/л</label><input class="in" inputmode="decimal" autocomplete="off" id="g-${s.k}" data-slot="${s.k}" placeholder="5,2" value="${e.g != null ? String(e.g).replace('.', ',') : ''}"></div>
-      <div><label>Давление, верх / низ</label><div class="bp"><input class="in" inputmode="numeric" id="s-${s.k}" data-slot="${s.k}" placeholder="120" value="${e.s ?? ''}"><i>/</i><input class="in" inputmode="numeric" id="di-${s.k}" data-slot="${s.k}" placeholder="80" value="${e.di ?? ''}"></div></div></div></div>`;
+      <div><label>Давление, верх / низ</label><div class="bp"><input class="in" inputmode="numeric" id="s-${s.k}" data-slot="${s.k}" placeholder="120" value="${e.s ?? ''}"><i>/</i><input class="in" inputmode="numeric" id="di-${s.k}" data-slot="${s.k}" placeholder="80" value="${e.di ?? ''}"></div></div></div>
+      <input class="in note" id="n-${s.k}" maxlength="200" autocomplete="off" placeholder="${s.k === 'f' ? '📝 Комментарий (самочувствие, инсулин…)' : '📝 Что ели, комментарий'}" value="${esc(e.n || '')}"></div>`;
   }).join('');
   openSheet(`<div class="grab"></div>
     <div class="daynav"><button class="icb" data-act="prevDay">‹</button><div style="text-align:center"><b>${cap(wd(date))}, ${fmtLong(date)}</b><div class="sub">${date === t ? 'сегодня' : fmtFull(date)}</div></div><button class="icb" data-act="nextDay">›</button></div>
+    <div class="eslot ${focus === 'w' ? 'focus' : ''}"><h3><span>⚖️</span>Вес</h3><div class="row"><input class="in" style="max-width:140px" inputmode="decimal" autocomplete="off" id="w-day" placeholder="${lastWeight(date) ? kg(lastWeight(date).v) : '65,0'}" value="${S.weights[date] != null ? kg(S.weights[date]) : ''}"><span class="sub">кг · достаточно раз в неделю</span></div></div>
     ${body}
     <div class="row" style="margin-top:6px"><button class="btn danger" data-act="delDay">Очистить</button><button class="btn grow" data-act="saveDay">Сохранить</button></div>`);
   $$('#sheet input.in').forEach(liveColor);
@@ -516,19 +621,25 @@ function collect() {
     if (g != null && (g < 1 || g > 40)) bad = bad || s.name;
     if ((sv == null) !== (dv == null)) bad = bad || s.name;
     if (sv != null && (sv < 50 || sv > 260 || dv < 30 || dv > 160 || dv >= sv)) bad = bad || s.name;
-    if (g != null || sv != null) out[s.k] = { g: g, s: sv != null ? Math.round(sv) : null, di: dv != null ? Math.round(dv) : null };
+    const note = ($('#n-' + s.k).value || '').trim().slice(0, 200);
+    if (g != null || sv != null || note) {
+      out[s.k] = { g: g, s: sv != null ? Math.round(sv) : null, di: dv != null ? Math.round(dv) : null };
+      if (note) out[s.k].n = note;
+    }
   });
   return { out, bad };
 }
 function saveDay() {
   const { out, bad } = collect();
   if (bad) { toast('Проверьте значения: ' + bad.toLowerCase()); return; }
+  if (!readWeight()) return;
   if (Object.keys(out).length) S.entries[edit.date] = out; else delete S.entries[edit.date];
-  save(); closeSheet(); toast('Сохранено 💚'); render();
+  save(); closeSheet(); toast('Сохранено 💗'); render();
 }
 function gotoDay(date) {
   const cur = collect();
   if (cur.bad) { toast('Сначала исправьте значения'); return; }
+  if (!readWeight()) return;
   if (Object.keys(cur.out).length) S.entries[edit.date] = cur.out; else delete S.entries[edit.date];
   save(); openEditor(date, null); render();
 }
@@ -545,9 +656,10 @@ function reportHTML() {
   }).join('');
   const fa = avg(st.fast), pa = avg(st.post);
   const cnt = st.all.length;
+  const notes = keys.flatMap(k => SLOTS.map(s => { const e = (S.entries[k] || {})[s.k]; return e && e.n ? `<tr><td class="dt">${fmtShort(k)}</td><td style="white-space:nowrap">${s.short}</td><td style="text-align:left">${esc(e.n)}</td></tr>` : ''; })).join('');
   const mx = cnt ? Math.max(...st.all) : null, mn = cnt ? Math.min(...st.all) : null;
   return `<h1>Дневник самоконтроля: глюкоза и давление</h1>
-    <div class="meta"><span><b>Пациент:</b> ${esc(t.name) || '____________________'}</span><span><b>Период:</b> ${fmtFull(rep.from)} — ${fmtFull(rep.to)}</span><span><b>Сформирован:</b> ${fmtFull(todayKey())}</span></div>
+    <div class="meta"><span><b>Пациент:</b> ${esc(t.name) || '____________________'}</span><span><b>Период:</b> ${fmtFull(rep.from)} — ${fmtFull(rep.to)}</span><span><b>Сформирован:</b> ${fmtFull(todayKey())}</span>${lastWeight(rep.to) ? `<span><b>Вес:</b> ${kg(lastWeight(rep.to).v)} кг${S.settings.w0 ? ` (прибавка ${lastWeight(rep.to).v - S.settings.w0 >= 0 ? '+' : ''}${kg(lastWeight(rep.to).v - S.settings.w0)} кг)` : ''}</span>` : ''}${preg(rep.to) ? `<span><b>Срок:</b> ${pregTxt(preg(rep.to))} (на ${fmtFull(rep.to)})</span>` : ''}</div>
     ${st.daysWith ? `<h4>Сводка</h4><div class="sum">
       <div>Глюкоза натощак<b>${fa == null ? '—' : r1(fa)}</b>среднее, ммоль/л</div>
       <div>После еды<b>${pa == null ? '—' : r1(pa)}</b>среднее, ммоль/л</div>
@@ -558,6 +670,7 @@ function reportHTML() {
       <h4>Динамика глюкозы</h4><div class="leg" style="margin-bottom:4px">${SLOTS.map(s => `<span class="lg" style="--c:${s.col}">${s.short}</span>`).join('')}</div>${glucoseChart(keys, { w: 520, h: 210 })}
       <h4>Динамика давления (среднее за день)</h4><div class="leg" style="margin-bottom:4px"><span class="lg" style="--c:#D9778B">Верхнее</span><span class="lg" style="--c:#6DA7D8">Нижнее</span></div>${bpChart(keys, { w: 520, h: 190 })}
       <h4>Записи по дням</h4><div class="scroll"><table><thead><tr><th rowspan="2">Дата</th>${SLOTS.map(s => `<th colspan="2">${s.short}</th>`).join('')}</tr><tr>${SLOTS.map(() => '<th>Глюк.</th><th>АД</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      ${notes ? `<h4>Комментарии и питание</h4><table><tbody>${notes}</tbody></table>` : ''}
       <div class="foot"><div>Ориентиры: глюкоза натощак ${r1(t.fMin)}–${r1(t.fMax)}, через час после еды до ${r1(t.pMax)} ммоль/л; АД до ${t.sysMax}/${t.diaMax} мм рт. ст. Зелёный — в цели, жёлтый — небольшое отклонение, красный — вне цели.</div></div>
       <div class="foot"><span>Подпись врача</span><span>Дата приёма</span></div>`
       : `<div class="empty">За выбранный период записей нет</div>`}`;
@@ -577,11 +690,11 @@ function rReport() {
 }
 function csvText() {
   const keys = rng(rep.from, rep.to);
-  const head = ['Дата'].concat(SLOTS.flatMap(s => [s.short + ' глюкоза', s.short + ' давление']));
+  const head = ['Дата'].concat(SLOTS.flatMap(s => [s.short + ' глюкоза', s.short + ' давление', s.short + ' комментарий']));
   const lines = [head.join(';')];
   keys.forEach(k => {
     const d = S.entries[k]; if (!d) return;
-    lines.push([fmtFull(k)].concat(SLOTS.flatMap(s => { const e = d[s.k]; return [e && e.g != null ? String(e.g).replace('.', ',') : '', e ? (bpTxt(e) || '') : '']; })).join(';'));
+    lines.push([fmtFull(k)].concat(SLOTS.flatMap(s => { const e = d[s.k]; return [e && e.g != null ? String(e.g).replace('.', ',') : '', e ? (bpTxt(e) || '') : '', e && e.n ? '"' + e.n.replace(/"/g, '""') + '"' : '']; })).join(';'));
   });
   return '﻿' + lines.join('\r\n');
 }
@@ -612,27 +725,42 @@ function numField(label, key, step, hint) {
 }
 function rSet() {
   const t = S.settings, ns = notifState();
-  let h = `<div class="card"><h2>👤 Профиль</h2><input class="in" data-set="name" placeholder="Фамилия Имя Отчество" value="${esc(t.name)}"></div>`;
+  const pg = preg();
+  const dF = (label, key, hint) => `<div class="field"><label>${label}${hint ? `<small>${hint}</small>` : ''}</label><input class="in time" type="date" data-set="${key}" value="${esc(t[key] || '')}"></div>`;
+  const tF = (label, key, ph, mode) => `<div class="field"><label>${label}</label><input class="in" style="max-width:190px;font-size:15px" ${mode ? `inputmode="${mode}"` : ''} data-set="${key}" placeholder="${ph}" value="${esc(t[key] || '')}"></div>`;
+  let h = `<div class="card"><h2>👤 Профиль</h2><input class="in" data-set="name" placeholder="Фамилия Имя Отчество" value="${esc(t.name)}">
+    ${dF('Дата рождения', 'birth')}${tF('Телефон', 'phone', '+7…', 'tel')}${tF('Медицинская организация', 'clinic', 'Женская консультация')}
+    ${dF('Последняя менструация', 'lmp', 'Если срок считаете по ней')}${dF('Дата диагноза ГСД', 'gdmDate')}
+    <div class="field" style="margin-top:6px"><label>ПДР — предполагаемая дата родов<small>${pg ? 'Сейчас ' + pregTxt(pg) : 'Для расчёта недели беременности'}</small></label><input class="in time" type="date" data-set="pdr" value="${esc(t.pdr || '')}"></div>
+    <div class="field"><label>Вес до беременности, кг<small>Для расчёта прибавки</small></label><input class="in num" inputmode="decimal" data-set="w0" placeholder="60" value="${t.w0 != null ? kg(t.w0) : ''}"></div>
+    ${dF('Дата родов', 'delivered', 'Заполните после родов')}
+    ${S.cloud ? '<div class="sub" style="margin-top:6px">🔒 ФИО, дата рождения, телефон и организация остаются только на этом телефоне. Врачу передаются показатели, вес, срок и даты беременности.</div>' : ''}</div>
+    <button class="card row" style="width:100%;text-align:left" data-act="nav" data-v="doc"><span style="font-size:26px">👩‍⚕️</span><div class="grow"><b>Мой врач</b><div class="sub">${S.cloud ? esc((S.cloud.doctor || {}).full_name || 'Подключено') : cloudOn() ? 'Подключиться по коду от врача' : 'Назначения, сообщения, консультации'}</div></div><span class="sub">›</span></button>`;
   if (!isStandalone()) {
-    h += `<div class="card" style="background:linear-gradient(150deg,#EAF7EE,#fff)"><h2>📲 Установить на главный экран</h2><div class="sub" style="margin-bottom:12px">Приложение откроется как обычное — без адресной строки, работает без интернета.</div><button class="btn block" data-act="install">Как установить</button></div>`;
+    h += `<div class="card" style="background:linear-gradient(150deg,#FDE6EE,#fff)"><h2>📲 Установить на главный экран</h2><div class="sub" style="margin-bottom:12px">Приложение откроется как обычное — без адресной строки, работает без интернета.</div><button class="btn block" data-act="install">Как установить</button></div>`;
   }
   h += `<div class="card"><h2>🔔 Напоминания</h2>`;
-  h += t.rems.map(r => `<div class="field"><div class="row grow"><button class="sw ${r.on ? 'on' : ''}" data-act="remToggle" data-id="${r.id}" aria-label="Вкл/выкл"></button><label>${r.label}</label></div><input class="in time" type="time" data-rem="${r.id}" value="${r.time}"></div>`).join('');
+  h += t.rems.map(r => `<div class="field" ${r.custom ? 'style="flex-wrap:wrap;row-gap:8px"' : ''}><div class="row grow" ${r.custom ? 'style="flex-basis:100%"' : ''}><button class="sw ${r.on ? 'on' : ''}" data-act="remToggle" data-id="${r.id}" aria-label="Вкл/выкл"></button>${r.custom ? `<input class="in lbl grow" data-remlbl="${r.id}" maxlength="40" value="${esc(r.label)}">` : `<label>${r.label}</label>`}</div><input class="in time" type="time" data-rem="${r.id}" value="${r.time}" ${r.custom ? 'style="margin-left:62px"' : ''}>${r.custom ? `<button class="x" data-act="remDel" data-id="${r.id}" aria-label="Удалить">✕</button>` : ''}</div>`).join('');
+  h += `<button class="btn ghost sm" style="margin-top:10px" data-act="remAdd">+ Своё напоминание (витамины, инсулин, врач…)</button>`;
   h += `<div style="margin-top:12px">`;
   if (ns === 'unsupported') h += `<div class="note">Уведомления в этом браузере недоступны. На iPhone сначала добавьте приложение на главный экран (iOS 16.4+).</div>`;
   else if (ns === 'granted') h += `<div class="note" style="margin-bottom:8px">Уведомления включены ✓</div><button class="btn ghost block" data-act="notifTest">Отправить пробное уведомление</button>`;
   else if (ns === 'denied') h += `<div class="note" style="background:var(--bad-bg);color:var(--bad)">Уведомления запрещены. Разрешите их в настройках телефона для этого приложения.</div>`;
   else h += `<button class="btn block" data-act="notifOn">Включить уведомления</button>`;
-  h += `<div class="sub" style="margin-top:10px">Напоминания приходят, пока приложение установлено и телефон его не выгрузил из памяти. Если замер за этот приём уже внесён, напоминание не показывается.</div></div></div>`;
-  h += `<div class="card"><h2>🎯 Целевые значения</h2>
+  h += `<div class="sub" style="margin-top:10px">Уведомления из приложения приходят, пока оно открыто или свёрнуто. Если замер уже внесён — напоминание не показывается.</div>
+    <div class="note" style="margin-top:12px"><b>⏰ Чтобы напоминания приходили всегда</b>, даже когда приложение закрыто, добавьте их в календарь телефона — он сам будет звонить каждый день в нужное время.</div>
+    <button class="btn block" style="margin-top:10px" data-act="ics">📅 Добавить напоминания в календарь</button>
+    <div class="sub" style="margin-top:8px">${t.pdr ? 'Напоминания будут повторяться до ПДР.' : 'Укажите ПДР в профиле — напоминания завершатся в эту дату.'} После изменения времени добавьте их заново (старые удалите в календаре).</div></div></div>`;
+  const byDoc = !!(S.remote && S.remote.targets);
+  h += `<div class="card"><h2>🎯 Целевые значения</h2>${byDoc ? '<div class="note" style="margin-bottom:8px">Цели установлены вашим врачом и обновляются автоматически.</div>' : ''}
     ${numField('Натощак, от', 'fMin', .1, 'ммоль/л')}${numField('Натощак, до', 'fMax', .1, 'ммоль/л')}${numField('Через час после еды, до', 'pMax', .1, 'ммоль/л')}
     ${numField('Давление верхнее, до', 'sysMax')}${numField('Давление нижнее, до', 'diaMax')}${numField('Верхнее, не ниже', 'sysMin')}${numField('Нижнее, не ниже', 'diaMin')}
-    <div class="sub" style="margin-top:8px">Цели лучше согласовать с лечащим врачом.</div></div>`;
-  h += `<div class="card"><h2>💾 Данные</h2><div class="sub" style="margin-bottom:10px">Всё хранится только на вашем телефоне. Делайте копию — например, перед сменой телефона.</div>
+    <div class="sub" style="margin-top:8px">Цели лучше согласовать с лечащим врачом.</div></div>`.replace(byDoc ? /data-set="(fMin|fMax|pMax|sysMax|diaMax|sysMin|diaMin)"/g : /^$/, 'disabled data-set="$1"');
+  h += `<div class="card"><h2>💾 Данные</h2><div class="sub" style="margin-bottom:10px">Всё сохраняется автоматически и хранится только на вашем телефоне (с резервом внутри приложения). Делайте копию в файл — например, перед сменой телефона.<br><b>Последняя копия:</b> ${S.lastBackup ? new Date(S.lastBackup).toLocaleDateString('ru-RU') : 'ещё не делали'}</div>
     <div class="row"><button class="btn ghost grow" data-act="export">Сохранить копию</button><button class="btn ghost grow" data-act="import">Загрузить копию</button></div>
     <input type="file" id="impfile" accept="application/json,.json" hidden>
-    <div class="row" style="margin-top:8px"><button class="btn ghost grow" data-act="demo">Пример данных</button><button class="btn danger grow" data-act="clear">Удалить всё</button></div></div>`;
-  h += `<div class="sub" style="text-align:center;margin:6px 0 10px">Мята · дневник здоровья · v1.0<br>Приложение не заменяет консультацию врача.</div>`;
+    <div class="row" style="margin-top:8px">${S.cloud ? '' : '<button class="btn ghost grow" data-act="demo">Пример данных</button>'}<button class="btn danger grow" data-act="clear">Удалить всё</button></div></div>`;
+  h += `<div class="sub" style="text-align:center;margin:6px 0 10px">ГСД · дневник глюкозы и давления · v3.0<br>Приложение не заменяет консультацию врача.</div>`;
   $('#v-set').innerHTML = h;
 }
 function installHelp() {
@@ -642,7 +770,7 @@ function installHelp() {
     <div class="step"><b class="n">1</b><div>Откройте эту страницу в <b>Safari</b> (в других браузерах кнопки установки нет).</div></div>
     <div class="step"><b class="n">2</b><div>Нажмите кнопку <b>«Поделиться»</b> <span style="font-size:20px">⬆️</span> внизу экрана.</div></div>
     <div class="step"><b class="n">3</b><div>Выберите <b>«На экран “Домой”»</b> и нажмите «Добавить».</div></div>
-    <div class="step"><b class="n">4</b><div>Откройте «Мяту» с главного экрана и включите уведомления в настройках приложения.</div></div>`
+    <div class="step"><b class="n">4</b><div>Откройте «ГСД» с главного экрана и включите уведомления в настройках приложения.</div></div>`
     : `<div class="step"><b class="n">1</b><div>Откройте меню браузера <b>⋮</b> в правом верхнем углу.</div></div>
     <div class="step"><b class="n">2</b><div>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</div></div>
     <div class="step"><b class="n">3</b><div>Подтвердите — иконка появится среди приложений.</div></div>`) +
@@ -650,10 +778,10 @@ function installHelp() {
 }
 
 /* ============ notifications ============ */
-async function showNote(title, body) {
+async function showNote(title, body, url) {
   try {
     const reg = await navigator.serviceWorker.ready;
-    await reg.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'mint-' + title + body, renotify: true });
+    await reg.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'gsd-' + title + body, renotify: true, data: { url: url || './index.html' } });
     return true;
   } catch (e) {
     try { new Notification(title, { body, icon: 'icon-192.png' }); return true; } catch (e2) { return false; }
@@ -666,13 +794,291 @@ function checkReminders() {
   S.settings.rems.forEach(r => {
     if (!r.on || S.fired[t][r.id] || filled(t, r.id)) return;
     const [hh, mm] = r.time.split(':').map(Number), due = hh * 60 + mm, diff = mins - due;
-    if (diff >= 0 && diff <= 20) {
+    if (diff >= 0 && diff <= 90) {
       S.fired[t][r.id] = 1; changed = true;
-      const title = 'Пора измерить 💚', body = r.label;
-      if (notifState() === 'granted') showNote(title, body); else toast(`${title} ${body}`);
+      const slot = SLOTS.some(s => s.k === r.id);
+      const title = slot ? 'Пора измерить 💗' : 'Напоминание 💗', body = r.label;
+      const url = slot ? `./index.html?add=1&slot=${r.id}` : './index.html';
+      if (notifState() === 'granted') showNote(title, body, url); else toast(`${title} ${body}`);
     }
   });
   if (changed) save();
+}
+
+/* значок на иконке приложения: сколько замеров уже пора было сделать сегодня */
+function updateBadge() {
+  const t = todayKey(), now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  const n = S.settings.rems.filter(r => r.on && SLOTS.some(s => s.k === r.id) && !filled(t, r.id) && (() => { const [h, m] = r.time.split(':').map(Number); return h * 60 + m <= mins; })()).length;
+  const dc = S.cloud ? docCounts() : { unread: 0, rx: 0 };
+  const av = $('#avdot'); if (av) av.hidden = !(dc.unread || dc.rx || (S.cloud && S.cloud.err === 'unlinked'));
+  if (!('setAppBadge' in navigator)) return;
+  const nn = n + dc.unread + dc.rx;
+  try { (nn ? navigator.setAppBadge(nn) : navigator.clearAppBadge()).catch(() => {}); } catch (e) { /* ignore */ }
+}
+
+/* файл: на iPhone через «Поделиться», иначе скачивание */
+async function saveFile(name, text, type) {
+  try {
+    const f = new File([text], name, { type });
+    if (isIOS() && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return true; }
+  } catch (e) { if (e && e.name === 'AbortError') return false; }
+  download(name, text, type); return true;
+}
+
+/* напоминания для календаря телефона (.ics) — работают даже при закрытом приложении */
+function icsText() {
+  const rems = S.settings.rems.filter(r => r.on);
+  const t = todayKey().replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const until = S.settings.pdr && S.settings.pdr > todayKey() ? `;UNTIL=${S.settings.pdr.replace(/-/g, '')}T235959` : '';
+  const escI = s => String(s).replace(/[\\;,]/g, m => '\\' + m);
+  const ev = rems.map(r => {
+    const slot = SLOTS.some(s => s.k === r.id);
+    const sum = slot ? `ГСД: ${r.label.toLowerCase()} — измерить глюкозу` : `ГСД: ${r.label}`;
+    return ['BEGIN:VEVENT', `UID:gsd-${r.id}-${t}@gsd`, `DTSTAMP:${stamp}`, `DTSTART:${t}T${r.time.replace(':', '')}00`, 'DURATION:PT10M',
+      `RRULE:FREQ=DAILY${until}`, `SUMMARY:${escI(sum)}`, 'DESCRIPTION:Откройте приложение ГСД и запишите показатели',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escI(sum)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
+  });
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GSD//RU', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:ГСД напоминания', ...ev, 'END:VCALENDAR'].join('\r\n');
+}
+
+/* ============ CLOUD: связь с кабинетом врача ============ */
+function inviteIOS(code) {
+  nav('doc');
+  openSheet(`<div class="grab"></div><h2>👩‍⚕️ Подключение к врачу</h2>
+    <div class="sub" style="margin-bottom:6px">На iPhone приложение с экрана «Домой» хранит данные отдельно от Safari, поэтому сначала установите его:</div>
+    <div class="step"><b class="n">1</b><div>Нажмите <b>«Поделиться»</b> ⬆️ внизу экрана → <b>«На экран “Домой”»</b>.</div></div>
+    <div class="step"><b class="n">2</b><div>Откройте «ГСД» с экрана «Домой» → нажмите на логотип вверху → введите код:</div></div>
+    <div class="codebig">${esc(code)}</div>
+    <button class="btn ghost block" data-act="linkHere">Подключить прямо здесь, в Safari</button>
+    <div class="sub" style="margin-top:8px">Код одноразовый. Если подключитесь в Safari, приложение с экрана «Домой» не будет связано с врачом.</div>`);
+}
+const CFG = window.GSD_CONFIG || {};
+const cloudOn = () => !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+const SB_LIB = CFG.supabaseLib || 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+let sb = null, sbLoading = null, syncing = false, syncTimer = null, rtChan = null, syncAgain = false;
+async function getSb() {
+  if (sb) return sb;
+  if (!cloudOn()) throw new Error('Сервер не настроен');
+  if (!sbLoading) sbLoading = import(SB_LIB).then(m => {
+    sb = m.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gsd_auth' } });
+    return sb;
+  }).catch(e => { sbLoading = null; throw new Error('Нет связи с сервером'); });
+  return sbLoading;
+}
+const fmtDT = iso => { const d = new Date(iso); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.round(m / 60) + ' ч назад' : fmtDT(new Date(ts).toISOString()); };
+const errText = e => { const m = String((e && (e.message || e.error_description)) || e || ''); return /fetch|network|Failed/i.test(m) ? 'Нет связи с сервером' : m; };
+
+function profilePayload() {
+  const t = S.settings;
+  // ФИО, дата рождения, телефон и организация врачу не передаются — остаются на телефоне
+  return { full_name: '', birth_date: '', phone: '', clinic: '', lmp: t.lmp || '',
+    pdr: t.pdr || '', gdm_date: t.gdmDate || '', w0: t.w0 != null ? String(t.w0) : '', delivered_at: t.delivered || '' };
+}
+
+async function linkDoctor(code) {
+  code = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length < 6) { toast('Проверьте код'); return; }
+  try {
+    const c = await getSb();
+    const { data: ses } = await c.auth.getSession();
+    if (!ses || !ses.session) { const r = await c.auth.signInAnonymously(); if (r.error) throw r.error; }
+    const { data, error } = await c.rpc('claim_invite', { code });
+    if (error) throw error;
+    const p = data.patient || {};
+    S.cloud = { pid: p.id, doctor: data.doctor || {}, linkedAt: Date.now(), synced: {}, profSig: '', lastSync: 0, err: null, seenMsg: [], seenRx: [] };
+    const t = S.settings;
+    const fill = (k, v) => { if (!t[k] && v) t[k] = v; };
+    fill('lmp', p.lmp); fill('pdr', p.pdr); fill('gdmDate', p.gdm_date);
+    if (t.w0 == null && p.w0 != null) t.w0 = +p.w0;
+    saveLocal();
+    toast('Вы подключены к врачу 💗');
+    await syncNow(true);
+    subscribeRt();
+    nav('doc');
+  } catch (e) { toast(errText(e)); }
+}
+function unlinkDoctor() {
+  if (!confirm('Отключиться от врача? Данные на телефоне сохранятся, но перестанут передаваться врачу. Для повторного подключения нужен новый код.')) return;
+  S.cloud = null; S.remote = null; saveLocal();
+  if (sb) { try { if (rtChan) sb.removeChannel(rtChan); sb.auth.signOut(); } catch (e) { /* ignore */ } }
+  rtChan = null; render(); toast('Отключено');
+}
+
+function scheduleSync(ms) {
+  if (!S.cloud || !cloudOn()) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(), ms ?? 1500);
+}
+async function syncNow(force) {
+  if (!S.cloud || !cloudOn()) return;
+  if (syncing) { syncAgain = true; return; }
+  if (!navigator.onLine && !force) { S.cloud.err = 'Нет интернета — данные отправятся позже'; return; }
+  syncing = true;
+  const cl = S.cloud, pid = cl.pid;
+  try {
+    const c = await getSb();
+    const { data: ses } = await c.auth.getSession();
+    if (!ses || !ses.session) { cl.err = 'unlinked'; return; }
+    // 1) дневник: отправляем только изменившиеся дни
+    const dates = new Set([...Object.keys(S.entries), ...Object.keys(S.weights), ...Object.keys(cl.synced)]);
+    const up = [], del = [], sigs = {};
+    for (const d of dates) {
+      const has = !!S.entries[d] || S.weights[d] != null;
+      const sig = has ? JSON.stringify([S.entries[d] || {}, S.weights[d] ?? null]) : null;
+      if (sig === (cl.synced[d] ?? null)) continue;
+      if (has) { up.push({ patient_id: pid, date: d, slots: S.entries[d] || {}, weight: S.weights[d] ?? null, updated_at: new Date().toISOString() }); sigs[d] = sig; }
+      else del.push(d);
+    }
+    for (let i = 0; i < up.length; i += 200) {
+      const part = up.slice(i, i + 200);
+      const { error } = await c.from('days').upsert(part, { onConflict: 'patient_id,date' });
+      if (error) throw error;
+      part.forEach(r => { cl.synced[r.date] = sigs[r.date]; });
+    }
+    if (del.length) {
+      const { error } = await c.from('days').delete().eq('patient_id', pid).in('date', del);
+      if (error) throw error;
+      del.forEach(d => { delete cl.synced[d]; });
+    }
+    // 2) профиль
+    const prof = profilePayload(), psig = JSON.stringify(prof);
+    if (psig !== cl.profSig) { const { error } = await c.rpc('update_my_profile', { p: prof }); if (error) throw error; cl.profSig = psig; }
+    // 3) получаем данные от врача
+    await pullRemote(c);
+    cl.lastSync = Date.now(); cl.err = null;
+  } catch (e) {
+    cl.err = errText(e);
+  } finally {
+    syncing = false; saveLocal();
+    if (view === 'doc' || view === 'home' || view === 'set') render();
+    if (syncAgain) { syncAgain = false; scheduleSync(300); }
+  }
+}
+async function pullRemote(c) {
+  const cl = S.cloud, pid = cl.pid;
+  const [me, rx, cons, msgs, doc] = await Promise.all([
+    c.from('patients').select('id,targets,status').eq('id', pid),
+    c.from('prescriptions').select('*').eq('patient_id', pid).order('created_at', { ascending: false }),
+    c.from('consultations').select('*').eq('patient_id', pid).order('at', { ascending: true }),
+    c.from('messages').select('*').eq('patient_id', pid).order('created_at', { ascending: true }),
+    c.from('doctors').select('full_name,clinic,specialty,chat_hours')
+  ]);
+  for (const r of [me, rx, cons, msgs, doc]) if (r.error) throw r.error;
+  if (!me.data || !me.data.length) { cl.err = 'unlinked'; return; }
+  if (doc.data && doc.data[0]) cl.doctor = doc.data[0];
+  const prev = S.remote || { rx: [], msgs: [] };
+  S.remote = { rx: rx.data || [], cons: cons.data || [], msgs: msgs.data || [], targets: me.data[0].targets || null, status: me.data[0].status };
+  // цели от врача
+  const tg = S.remote.targets;
+  if (tg) for (const k of ['fMin', 'fMax', 'pMax', 'sysMax', 'sysMin', 'diaMax', 'diaMin']) if (typeof tg[k] === 'number') S.settings[k] = tg[k];
+  // уведомления о новом от врача
+  if (cl.linkedAt && prev) {
+    const oldM = new Set((prev.msgs || []).map(m => m.id)), oldR = new Set((prev.rx || []).map(r => r.id));
+    const newM = S.remote.msgs.filter(m => m.sender === 'doctor' && !oldM.has(m.id) && !m.read_at);
+    const newR = S.remote.rx.filter(r => r.status === 'active' && !r.ack_at && !oldR.has(r.id));
+    if ((prev.msgs || []).length || (prev.rx || []).length) {
+      if (newM.length) notifyDoc('Сообщение от врача 💬', newM[newM.length - 1].body.slice(0, 120));
+      if (newR.length) notifyDoc('Новое назначение от врача 📋', newR[0].title);
+    }
+  }
+  if (view === 'doc' && !document.hidden && S.remote.msgs.some(m => m.sender === 'doctor' && !m.read_at)) {
+    c.rpc('mark_read', { pid }).then(() => {}, () => {});
+    S.remote.msgs.forEach(m => { if (m.sender === 'doctor' && !m.read_at) m.read_at = new Date().toISOString(); });
+  }
+}
+function notifyDoc(title, body) {
+  if (document.hidden && notifState() === 'granted') showNote(title, body, './index.html?view=doc');
+  else toast(title);
+}
+function subscribeRt() {
+  if (!S.cloud || !sb || rtChan) return;
+  const pid = S.cloud.pid, f = `patient_id=eq.${pid}`;
+  try {
+    rtChan = sb.channel('pat-' + pid);
+    for (const tb of ['messages', 'prescriptions', 'consultations']) rtChan.on('postgres_changes', { event: '*', schema: 'public', table: tb, filter: f }, () => scheduleSync(200));
+    rtChan.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'patients', filter: `id=eq.${pid}` }, () => scheduleSync(200));
+    rtChan.subscribe();
+  } catch (e) { rtChan = null; }
+}
+const docCounts = () => {
+  const r = S.remote || {};
+  return {
+    unread: (r.msgs || []).filter(m => m.sender === 'doctor' && !m.read_at).length,
+    rx: (r.rx || []).filter(x => x.status === 'active' && !x.ack_at).length,
+    next: (r.cons || []).find(c => c.status === 'planned' && new Date(c.at) > new Date(Date.now() - 3600e3)) || null
+  };
+};
+async function sendMsg() {
+  const el = $('#msgin'); const body = (el.value || '').trim();
+  if (!body) return;
+  if (!S.cloud) return;
+  try {
+    const c = await getSb();
+    const { error } = await c.from('messages').insert({ patient_id: S.cloud.pid, sender: 'patient', body: body.slice(0, 4000) });
+    if (error) throw error;
+    el.value = ''; await syncNow(true);
+    const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight;
+  } catch (e) { toast(errText(e)); }
+}
+async function ackRx(id) {
+  try {
+    const c = await getSb();
+    const { error } = await c.rpc('ack_prescription', { rx: id }); if (error) throw error;
+    toast('Отмечено: ознакомлена ✓'); await syncNow(true);
+  } catch (e) { toast(errText(e)); }
+}
+
+/* ---------- экран «Мой врач» ---------- */
+function rDoc() {
+  let h = '';
+  const cl = S.cloud;
+  if (!cloudOn()) {
+    h += `<div class="card"><div class="empty"><div class="big">👩‍⚕️</div><h2>Связь с врачом</h2><div>Подключение к кабинету врача ещё не настроено в этом приложении. Дневник работает как обычно — данные хранятся на телефоне, отчёт для врача можно сформировать в разделе «Графики».</div></div></div>`;
+    $('#v-doc').innerHTML = h; return;
+  }
+  if (!cl) {
+    const pend = S.pendingInvite || '';
+    h += `<div class="card"><div class="empty" style="padding-bottom:6px"><div class="big">👩‍⚕️</div><h2>Подключитесь к своему врачу</h2>
+      <div>Врач видит ваши записи сразу после внесения, присылает назначения и отвечает на сообщения.</div></div>
+      <label class="sub" for="invcode">Код от врача (8 символов)</label>
+      <input class="in" id="invcode" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="Например, 7F3A9C21" value="${esc(pend)}" style="text-align:center;letter-spacing:3px;font-weight:800;margin:6px 0 10px">
+      <button class="btn block" data-act="link">Подключиться</button>
+      <div class="sub" style="margin-top:10px">Код или ссылку выдаёт лечащий врач. Ваши уже внесённые записи тоже станут видны врачу.</div></div>`;
+    $('#v-doc').innerHTML = h; return;
+  }
+  if (cl.err === 'unlinked') {
+    h += `<div class="card" style="background:var(--bad-bg)"><h2>Связь с врачом прервана</h2><div class="sub" style="margin-bottom:10px">Скорее всего, приложение переустановлено или врач выдал новый код. Попросите у врача новый код — записи на телефоне сохранены и отправятся после подключения.</div><button class="btn block" data-act="relink">Ввести новый код</button></div>`;
+  }
+  const d = cl.doctor || {}, r = S.remote || { rx: [], cons: [], msgs: [] }, cnt = docCounts();
+  h += `<div class="card"><div class="row"><div style="font-size:34px">👩‍⚕️</div><div class="grow"><b style="font-size:17px">${esc(d.full_name || 'Ваш врач')}</b><div class="sub">${esc([d.specialty, d.clinic].filter(Boolean).join(' · '))}</div></div></div>
+    <div class="row between" style="margin-top:10px"><span class="sub">${cl.err && cl.err !== 'unlinked' ? '⚠️ ' + esc(cl.err) : cl.lastSync ? '✓ Данные переданы врачу · ' + ago(cl.lastSync) : 'Передаём данные…'}</span><button class="btn sm ghost" data-act="syncNow">Обновить</button></div></div>`;
+  // консультации
+  const upc = (r.cons || []).filter(c => c.status === 'planned');
+  h += `<div class="card"><h2>📅 Консультации</h2>${upc.length ? upc.map(c => `<div class="rx"><h4>${esc(c.title)}</h4><div><b>${fmtDT(c.at)}</b> · ${cap(new Date(c.at).toLocaleDateString('ru-RU', { weekday: 'long' }))}</div>${c.note ? `<div class="sub" style="margin-top:4px">${esc(c.note)}</div>` : ''}</div>`).join('') : '<div class="sub">Запланированных консультаций нет</div>'}</div>`;
+  // назначения
+  const act = (r.rx || []).filter(x => x.status === 'active'), old = (r.rx || []).filter(x => x.status !== 'active');
+  h += `<div class="card"><h2>📋 Назначения врача</h2>${act.length ? act.map(x => `<div class="rx"><div class="row between"><h4>${esc(x.title)}</h4>${x.ack_at ? '<span class="tag ok">Ознакомлена</span>' : '<span class="tag">Новое</span>'}</div>
+      ${x.body ? `<div style="white-space:pre-wrap;margin:4px 0">${esc(x.body)}</div>` : ''}
+      <div class="sub">С ${fmtFull(x.start_date)}${x.end_date ? ' по ' + fmtFull(x.end_date) : ''}${x.author_name ? ' · ' + esc(x.author_name) : ''}</div>
+      ${x.ack_at ? '' : `<button class="btn sm block" style="margin-top:8px" data-act="ackRx" data-id="${x.id}">✓ Я ознакомилась</button>`}</div>`).join('') : '<div class="sub">Активных назначений нет</div>'}
+    ${old.length ? `<details style="margin-top:10px"><summary class="sub">История назначений (${old.length})</summary>${old.map(x => `<div class="rx"><div class="row between"><b>${esc(x.title)}</b><span class="tag gray">${x.status === 'done' ? 'Завершено' : 'Отменено'}</span></div><div class="sub">${fmtFull(x.start_date)}${x.end_date ? ' – ' + fmtFull(x.end_date) : ''}</div></div>`).join('')}</details>` : ''}
+    <div class="sub" style="margin-top:8px">Назначения меняет только врач. Если что-то непонятно — напишите в сообщениях.</div></div>`;
+  // сообщения
+  h += `<div class="card"><h2>💬 Сообщения</h2>
+    <div class="note" style="margin-bottom:10px">Это не экстренная связь. При ухудшении самочувствия звоните <b>103</b> или <b>112</b>.${d.chat_hours ? `<br>Врач отвечает: ${esc(d.chat_hours)}` : ''}</div>
+    <div class="chat" id="chat">${(r.msgs || []).length ? r.msgs.map(m => `<div class="bub ${m.sender === 'patient' ? 'me' : 'them'}">${esc(m.body)}<small>${fmtDT(m.created_at)}${m.sender === 'patient' && m.read_at ? ' · прочитано' : ''}</small></div>`).join('') : '<div class="sub" style="text-align:center">Сообщений пока нет</div>'}</div>
+    <textarea class="in" id="msgin" maxlength="4000" placeholder="Вопрос врачу…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="attachDiary">📎 Дневник за 7 дней</button><button class="btn grow" data-act="sendMsg">Отправить</button></div></div>`;
+  h += `<button class="btn danger block" data-act="unlink" style="margin-bottom:10px">Отключиться от врача</button>`;
+  $('#v-doc').innerHTML = h;
+  const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight;
+  if (cnt.unread) scheduleSync(100);
+}
+function diarySummary() {
+  const t = todayKey(), keys = rng(addDays(t, -6), t), st = calcStats(keys);
+  const fa = avg(st.fast), pa = avg(st.post);
+  const lines = keys.filter(k => S.entries[k]).map(k => fmtShort(k) + ': ' + SLOTS.map(s => { const e = S.entries[k][s.k]; return e && e.g != null ? s.short.toLowerCase() + ' ' + r1(e.g) : null; }).filter(Boolean).join(', '));
+  return `Мой дневник за 7 дней:\nнатощак в среднем ${fa == null ? '—' : r1(fa)}, после еды ${pa == null ? '—' : r1(pa)} ммоль/л, в цели ${st.pct ?? '—'}%.\n` + lines.join('\n');
 }
 
 /* ============ demo ============ */
@@ -700,7 +1106,7 @@ const ACT = {
   editDay: el => openEditor(el.dataset.date, el.dataset.slot || null),
   closeSheet,
   saveDay,
-  delDay: () => { if (confirm('Очистить все записи за этот день?')) { delete S.entries[edit.date]; save(); closeSheet(); toast('День очищен'); render(); } },
+  delDay: () => { if (confirm('Очистить все записи за этот день?')) { delete S.entries[edit.date]; delete S.weights[edit.date]; save(); closeSheet(); toast('День очищен'); render(); } },
   prevDay: () => gotoDay(addDays(edit.date, -1)),
   nextDay: () => { if (edit.date >= todayKey()) { toast('Это сегодняшний день'); return; } gotoDay(addDays(edit.date, 1)); },
   calPrev: () => { cal.m--; if (cal.m < 0) { cal.m = 11; cal.y--; } rCal(); },
@@ -714,16 +1120,34 @@ const ACT = {
   shareReport,
   csv: () => { download(`dnevnik_${rep.from}_${rep.to}.csv`, csvText(), 'text/csv'); toast('Таблица сохранена'); },
   install: installHelp,
+  link: () => linkDoctor(($('#invcode') || {}).value),
+  linkHere: () => { closeSheet(); linkDoctor(S.pendingInvite); },
+  relink: () => { S.cloud = null; S.remote = null; saveLocal(); render(); },
+  unlink: unlinkDoctor,
+  syncNow: () => { toast('Обновляем…'); syncNow(true); },
+  sendMsg,
+  ackRx: el => ackRx(el.dataset.id),
+  attachDiary: () => { const el = $('#msgin'); el.value = (el.value ? el.value + '\n\n' : '') + diarySummary(); el.focus(); },
+  addW: () => openEditor(todayKey(), 'w'),
+  remAdd: () => { S.settings.rems.push({ id: 'c' + Date.now(), label: 'Витамины', time: '12:00', on: true, custom: true }); save(); rSet(); toast('Напоминание добавлено — измените название и время'); },
+  remDel: el => { if (!confirm('Удалить это напоминание?')) return; S.settings.rems = S.settings.rems.filter(x => x.id !== el.dataset.id); save(); rSet(); },
+  ics: async () => {
+    if (!S.settings.rems.some(r => r.on)) { toast('Включите хотя бы одно напоминание'); return; }
+    if (await saveFile('gsd_napominaniya.ics', icsText(), 'text/calendar')) toast('Откройте файл и нажмите «Добавить все»');
+  },
   remToggle: el => { const r = S.settings.rems.find(x => x.id === el.dataset.id); r.on = !r.on; save(); rSet(); },
   notifOn: async () => {
     if (!('Notification' in window)) { toast('Не поддерживается'); return; }
     const p = await Notification.requestPermission(); rSet();
-    if (p === 'granted') { showNote('Уведомления включены 💚', 'Мята напомнит вовремя измерить показатели'); toast('Готово!'); }
+    if (p === 'granted') { showNote('Уведомления включены 💗', 'ГСД напомнит вовремя измерить показатели'); toast('Готово!'); }
   },
-  notifTest: async () => { const ok = await showNote('Пора измерить 💚', 'Пробное уведомление'); toast(ok ? 'Отправлено' : 'Не удалось показать'); },
-  demo: () => { if (Object.keys(S.entries).length && !confirm('Добавить пример поверх ваших записей? Записи за последние 45 дней будут заменены.')) return; demoData(); toast('Пример загружен 🌿'); render(); },
-  clear: () => { if (confirm('Удалить все записи? Это нельзя отменить.')) { S.entries = {}; save(); toast('Данные удалены'); render(); } },
-  export: () => { download(`myata_backup_${todayKey()}.json`, JSON.stringify({ entries: S.entries, settings: S.settings }), 'application/json'); toast('Копия сохранена'); },
+  notifTest: async () => { const ok = await showNote('Пора измерить 💗', 'Пробное уведомление'); toast(ok ? 'Отправлено' : 'Не удалось показать'); },
+  demo: () => { if (S.cloud) { toast('Пример недоступен: данные передаются врачу'); return; } if (Object.keys(S.entries).length && !confirm('Добавить пример поверх ваших записей? Записи за последние 45 дней будут заменены.')) return; demoData(); toast('Пример загружен 🌸'); render(); },
+  clear: () => { if (confirm(S.cloud ? 'Удалить все записи? Они удалятся и у врача. Это нельзя отменить.' : 'Удалить все записи? Это нельзя отменить.')) { S.entries = {}; S.weights = {}; save(); toast('Данные удалены'); render(); } },
+  export: async () => {
+    const ok = await saveFile(`gsd_backup_${todayKey()}.json`, JSON.stringify({ app: 'ГСД', v: 3, entries: S.entries, weights: S.weights, settings: S.settings }), 'application/json');
+    if (ok) { S.lastBackup = Date.now(); save(); toast('Копия сохранена 💾'); render(); }
+  },
   import: () => $('#impfile').click()
 };
 document.addEventListener('click', e => {
@@ -739,8 +1163,15 @@ document.addEventListener('change', e => {
   if (el.dataset.set) {
     const k = el.dataset.set;
     if (k === 'name') S.settings.name = el.value.trim();
+    else if (k === 'pdr') S.settings.pdr = el.value || '';
+    else if (['birth', 'gdmDate', 'delivered'].includes(k)) S.settings[k] = el.value || '';
+    else if (k === 'lmp') { S.settings.lmp = el.value || ''; if (S.settings.lmp && !S.settings.pdr) { S.settings.pdr = addDays(S.settings.lmp, 280); toast('ПДР рассчитана по менструации'); } }
+    else if (k === 'phone' || k === 'clinic') S.settings[k] = el.value.trim().slice(0, 120);
+    else if (k === 'w0') { const v = parseFloat(el.value.replace(',', '.')); S.settings.w0 = v >= 30 && v <= 250 ? Math.round(v * 10) / 10 : null; }
     else { const v = num(el.value); if (v == null || v <= 0) { toast('Введите число'); rSet(); return; } S.settings[k] = v; }
     save(); toast('Сохранено'); render();
+  } else if (el.dataset.remlbl) {
+    const r = S.settings.rems.find(x => x.id === el.dataset.remlbl); if (r) { r.label = el.value.trim() || 'Напоминание'; save(); toast('Сохранено'); }
   } else if (el.dataset.rem) {
     const r = S.settings.rems.find(x => x.id === el.dataset.rem); if (el.value) { r.time = el.value; save(); toast('Время обновлено'); }
   } else if (el.id === 'rf' || el.id === 'rt') {
@@ -756,20 +1187,39 @@ document.addEventListener('change', e => {
         const j = JSON.parse(rd.result);
         if (!j.entries || typeof j.entries !== 'object') throw 0;
         if (!confirm('Загрузить копию? Текущие данные будут заменены.')) return;
-        S.entries = j.entries; S.settings = Object.assign(JSON.parse(JSON.stringify(DEF)), j.settings || {}); save(); toast('Копия загружена'); render();
+        S.entries = j.entries; S.weights = j.weights || {}; S.settings = Object.assign(JSON.parse(JSON.stringify(DEF)), j.settings || {}); save(); toast('Копия загружена'); render();
       } catch (err) { toast('Неверный файл'); }
     };
     rd.readAsText(file); el.value = '';
   }
 });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminders(); render(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminders(); render(); scheduleSync(300); } });
+window.addEventListener('online', () => scheduleSync(300));
 
 /* ============ boot ============ */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'open') openFromUrl(e.data.url); });
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+function openFromUrl(u) {
+  let q; try { q = new URL(u || location.href, location.href).searchParams; } catch (e) { return; }
+  const v = q.get('view'); if (v && ['home', 'cal', 'stats', 'report', 'set', 'doc'].includes(v)) nav(v);
+  const inv = q.get('invite');
+  if (inv) {
+    S.pendingInvite = inv.toUpperCase(); saveLocal();
+    if (isIOS() && !isStandalone() && !S.cloud) inviteIOS(S.pendingInvite);
+    else if (!S.cloud) { nav('doc'); linkDoctor(S.pendingInvite); }
+    else { nav('doc'); toast('Вы уже подключены к врачу'); }
+  }
+  if (q.get('add')) openEditor(todayKey(), q.get('slot') || null);
+  if (location.search) history.replaceState(null, '', location.pathname);
 }
 nav('home');
+openFromUrl();
+restoreFromIdb();
+if (S.cloud && cloudOn()) { syncNow().then(subscribeRt); setInterval(() => { if (!document.hidden) syncNow(); }, 60000); }
 checkReminders();
 setInterval(checkReminders, 30000);
 </script>
