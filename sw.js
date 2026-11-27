@@ -1,8 +1,8 @@
-const CACHE = 'gsd-v4';
+const CACHE = 'gsd-v6';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './maskable-512.png',
-  './apple-touch-icon.png', './logo.png', './favicon-32.png', './config.js'
+  './apple-touch-icon.png', './logo.png', './favicon-32.png', './config.js', './supabase-lite.js', './qr.js', './doctor.html', './doctor.webmanifest'
 ];
 
 self.addEventListener('install', e => {

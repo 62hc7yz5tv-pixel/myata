@@ -854,7 +854,7 @@ function inviteIOS(code) {
 }
 const CFG = window.GSD_CONFIG || {};
 const cloudOn = () => !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
-const SB_LIB = CFG.supabaseLib || 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SB_LIB = CFG.supabaseLib || new URL('supabase-lite.js', location.href).href;
 let sb = null, sbLoading = null, syncing = false, syncTimer = null, rtChan = null, syncAgain = false;
 async function getSb() {
   if (sb) return sb;

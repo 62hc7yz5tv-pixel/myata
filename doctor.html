@@ -8,6 +8,9 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="doctor.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ГСД врач">
 <style>
 :root{
   --bg:#FFF4F6; --card:#fff; --ink:#4A2533; --ink2:#8E6573; --line:#F3E1E7;
@@ -254,7 +257,7 @@ async function boot() {
     return;
   }
   try {
-    const m = await import(CFG.supabaseLib || 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const m = await import(CFG.supabaseLib || new URL('supabase-lite.js', location.href).href);
     sb = m.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gsd_doc_auth' } });
   } catch (e) { $('#auth').classList.remove('hide'); $('#authMsg').textContent = 'Не удалось загрузить модуль связи. Проверьте интернет.'; return; }
   const { data } = await sb.auth.getSession();
@@ -642,9 +645,9 @@ async function inviteModal(p, fresh) {
     <div class="note" style="margin-top:12px">Текст для пациентки: «Установите дневник ГСД: ${esc(link)} — откройте ссылку на телефоне. На iPhone сначала добавьте приложение на экран “Домой”, затем введите код ${esc(code)}.»</div>
     <div class="row" style="margin-top:14px;justify-content:flex-end">${navigator.share ? '<button class="btn ghost" data-act="shareInv">Отправить…</button>' : ''}<button class="btn" data-act="closeModal">Готово</button></div>`);
   try {
-    if (!window.qrcode) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-    const q = window.qrcode(0, 'M'); q.addData(link); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
-  } catch (e) { $('#qr').innerHTML = '<div class="sub">QR недоступен без интернета — используйте ссылку или код.</div>'; }
+    const { qrSvg } = await import(new URL('qr.js', location.href).href);
+    $('#qr').innerHTML = qrSvg(link, { color: '#4A2533' });
+  } catch (e) { $('#qr').innerHTML = '<div class="sub">Не удалось нарисовать QR — используйте ссылку или код.</div>'; }
   P && P.p.id === p.id && (P.p.invite_code = code, P.p.invite_used = false);
 }
 function rxEditModal(r) {
@@ -772,13 +775,14 @@ function subscribe() {
       if (table === 'days' && p) toast(`📝 Новые данные: ${p.full_name}`);
       if (table === 'events' && payload.new && payload.new.kind === 'check' && p) toast(`⚠️ Требует проверки: ${p.full_name}`);
       clearTimeout(rtTimer);
-      rtTimer = setTimeout(async () => { await loadAll(); if (curPid && P && P.p.id === pid) await loadPatient(pid); refresh(true); }, 400);
+      rtTimer = setTimeout(async () => { await loadAll(); if (curPid && P && (payload.poll || P.p.id === pid)) await loadPatient(P.p.id); refresh(true); }, 400);
     });
     on('days', '*'); on('messages', '*'); on('events', 'INSERT'); on('prescriptions', 'UPDATE'); on('patients', 'UPDATE');
-    ch.subscribe(st => { $('#live').textContent = st === 'SUBSCRIBED' ? '● Обновления в реальном времени' : '○ Обновление раз в минуту'; });
+    ch.subscribe(st => { $('#live').textContent = st === 'SUBSCRIBED' ? '● Обновления в реальном времени' : st === 'POLLING' ? '● Новые данные — каждые 20 секунд' : '○ Обновление раз в минуту'; });
   } catch (e) { $('#live').textContent = '○ Обновление раз в минуту'; }
 }
 window.addEventListener('focus', () => { if (D.loaded) loadAll().then(() => refresh(true)); });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 boot();
 </script>
 </body>
