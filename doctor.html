@@ -40,6 +40,7 @@ h1{font-size:24px} h2{font-size:18px} h3{font-size:15px}
 .btn:disabled{opacity:.5;cursor:default}
 .in{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;outline:none}
 .in:focus{border-color:var(--pink)}
+input.in[type=date],input.in[type=datetime-local]{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;min-height:44px;text-align:left}
 textarea.in{min-height:80px;resize:vertical}
 label.f{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:10px 0 4px}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
@@ -540,7 +541,9 @@ function rPatient(quiet) {
       <div class="grid g2" style="gap:0 12px">${[['fMin', 'Натощак, от'], ['fMax', 'Натощак, до'], ['pMax', 'Через 1 ч после еды, до'], ['sysMax', 'АД верхнее, до'], ['diaMax', 'АД нижнее, до'], ['sysMin', 'АД верхнее, не ниже'], ['diaMin', 'АД нижнее, не ниже']].map(([k, n]) => `<div><label class="f">${n}</label><input class="in" data-tg="${k}" inputmode="decimal" value="${String(t[k]).replace('.', ',')}"></div>`).join('')}</div>
       <button class="btn" style="margin-top:14px" data-act="tgSave">Сохранить цели</button></div>
       <div class="card"><h2>📲 Подключение приложения</h2>${p.user_id ? `<div class="sub" style="margin-bottom:10px">Приложение подключено, последняя активность ${ago(p.last_seen)}.</div>` : `<div class="sub" style="margin-bottom:10px">Пациентка ещё не подключилась.</div>`}
-      <button class="btn ghost" data-act="invite">${p.user_id ? 'Выдать новый код (смена телефона)' : 'Показать ссылку и QR'}</button></div></div></div>`;
+      <button class="btn ghost" data-act="invite">${p.user_id ? 'Выдать новый код (смена телефона)' : 'Показать ссылку и QR'}</button></div>
+      <div class="card"><h2>🗑 Удаление</h2><div class="sub" style="margin-bottom:10px">Чтобы просто убрать пациентку из списков, выберите статус «Архив» — данные сохранятся. Удаление стирает пациентку и все её записи, назначения, сообщения и журнал безвозвратно; приложение на её телефоне отключится.</div>
+      <button class="btn danger" data-act="delPat">Удалить пациентку полностью</button></div></div></div>`;
   }
   $('#main').innerHTML = h;
   if (tab === 'msgs') {
@@ -743,6 +746,15 @@ const ACT = {
         const n = Object.keys(j.names).length; Object.assign(NAMES, j.names); saveNames(); await loadAll(); refresh(); toast(`Загружено ФИО: ${n}`);
       } catch (e) { toast('Это не файл списка пациенток'); } }; fr.readAsText(inp.files[0]); };
     inp.click();
+  },
+  delPat: async () => {
+    const p = P.p;
+    if (!confirm(`Удалить «${p.full_name}» и ВСЕ её данные без возможности восстановления?`)) return;
+    const w = prompt('Для подтверждения введите слово УДАЛИТЬ');
+    if (!w || w.trim().toUpperCase() !== 'УДАЛИТЬ') return toast('Удаление отменено');
+    await q(sb.from('patients').delete().eq('id', p.id));
+    delete NAMES[p.id]; saveNames();
+    P = null; curPid = null; await loadAll(); location.hash = 'list'; toast('Пациентка удалена');
   },
   docSave: async () => {
     const o = { full_name: $('#sN').value.trim(), clinic: $('#sC').value.trim(), specialty: $('#sS').value.trim(), chat_hours: $('#sH').value.trim() };
